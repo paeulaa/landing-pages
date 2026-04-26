@@ -1,0 +1,121 @@
+<nav class="navbar">
+  <div class="navbar-inner">
+    <!-- Search -->
+    <button class="icon-btn" aria-label="Search" data-gtm="nav_search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path>
+      </svg>
+    </button>
+
+    <!-- Logo -->
+    <a href="/" class="logo" data-gtm="nav_logo">Lumière Naturelle</a>
+
+    <!-- Cart -->
+    <button class="icon-btn" aria-label="Cart" data-gtm="nav_cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Nav links -->
+  <div class="nav-links">
+    <a href="/" class="nav-link" data-gtm="nav_home">Home</a>
+    <div class="nav-dropdown">
+      <button class="nav-link dropdown-trigger" data-gtm="nav_shop_by">
+        Shop by
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+    </div>
+    <a href="/brand-story" class="nav-link" data-gtm="nav_brand_story">Brand story</a>
+    <a href="/faqs" class="nav-link" data-gtm="nav_faqs">FAQs</a>
+    <a href="/journal" class="nav-link" data-gtm="nav_journal">Journal</a>
+  </div>
+</nav>
+
+<style>
+.navbar {
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-primary);
+  text-decoration: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-primary);
+  padding: var(--space-1);
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-7);
+  padding: var(--space-3) var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-primary);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--color-secondary);
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    gap: var(--space-5);
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .logo {
+    font-size: 16px;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+</style>

@@ -1,0 +1,160 @@
+---
+const products = [
+  {
+    name: "Bare Glow Foundation",
+    variant: "Sheer Ivory",
+    price: "$48",
+    image: "/images/product-foundation.jpg",
+    href: "/products/bare-glow-foundation",
+    gtm: "foundation",
+  },
+  {
+    name: "Bare Glow Tinted Serum",
+    variant: "Warm Sand",
+    price: "$52",
+    image: "/images/product-serum.jpg",
+    href: "/products/bare-glow-serum",
+    gtm: "serum",
+  },
+  {
+    name: "Bare Glow Setting Mist",
+    variant: "Universal",
+    price: "$34",
+    image: "/images/product-mist.jpg",
+    href: "/products/bare-glow-mist",
+    gtm: "mist",
+  },
+];
+---
+
+<section class="products">
+  <div class="products-header">
+    <h2 class="section-title">The Bare Glow Edit</h2>
+    <p class="section-sub">
+      Lightweight, breathable coverage that moves with your skin.<br />
+      Buildable from sheer to medium
+    </p>
+  </div>
+
+  <div class="products-grid">
+    {products.map((product) => (
+      <article class="product-card">
+        <a href={product.href} class="product-image-wrap" data-gtm={`product_image_${product.gtm}`}>
+          <img src={product.image} alt={product.name} class="product-image" />
+        </a>
+        <div class="product-info">
+          <p class="product-name">{product.name}</p>
+          <p class="product-variant">{product.variant}</p>
+          <p class="product-price">{product.price}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+.products {
+  background-color: var(--color-bg);
+  padding: var(--space-10) var(--space-6);
+}
+
+.products-header {
+  text-align: center;
+  margin-bottom: var(--space-9);
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-primary);
+  margin-bottom: var(--space-3);
+}
+
+.section-sub {
+  font-size: 15px;
+  color: var(--color-secondary);
+  line-height: var(--line-height-body);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.product-image-wrap {
+  display: block;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border-radius: var(--rounded-md);
+  box-shadow: var(--shadow-card);
+  aspect-ratio: 3/4;
+  transition: box-shadow 0.25s;
+}
+
+.product-image-wrap:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-image-wrap:hover .product-image {
+  transform: scale(1.03);
+}
+
+.product-info {
+  text-align: center;
+}
+
+.product-name {
+  font-size: 13px;
+  color: var(--color-primary);
+  margin-bottom: 2px;
+}
+
+.product-variant {
+  font-size: 12px;
+  color: var(--color-secondary);
+}
+
+.product-price {
+  font-size: 13px;
+  color: var(--color-primary);
+  margin-top: var(--space-1);
+}
+
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .products-grid .product-card:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .products-grid .product-card:last-child {
+    display: flex;
+  }
+}
+</style>

@@ -1,0 +1,61 @@
+<footer class="footer">
+  <div class="footer-inner">
+    <nav class="footer-links">
+      <a href="/about" class="footer-link" data-gtm="footer_about">About</a>
+      <a href="/privacy" class="footer-link" data-gtm="footer_privacy">Privacy Policy</a>
+      <a href="/contact" class="footer-link" data-gtm="footer_contact">Contact</a>
+      <a href="https://instagram.com" class="footer-link" target="_blank" rel="noopener" data-gtm="footer_instagram">Instagram</a>
+    </nav>
+    <p class="footer-copy">© 2025 Lumière Naturelle</p>
+  </div>
+</footer>
+
+<style>
+.footer {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  padding: var(--space-6) var(--space-6);
+}
+
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.footer-links {
+  display: flex;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.footer-link {
+  font-size: 12px;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-border);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: var(--color-surface);
+}
+
+.footer-copy {
+  font-size: 12px;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-secondary);
+}
+
+@media (max-width: 640px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+</style>

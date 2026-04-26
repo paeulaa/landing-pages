@@ -1,0 +1,40 @@
+---
+import AnnouncementBar from '../components/layout/AnnouncementBar.vue'
+import Navbar from '../components/layout/Navbar.astro'
+import Footer from '../components/layout/Footer.astro'
+import Hero from '../components/sections/Hero.astro'
+import Features from '../components/sections/Features.astro'
+import ProductShowcase from '../components/sections/ProductShowcase.astro'
+import Ingredients from '../components/sections/Ingredients.astro'
+import Journal from '../components/sections/Journal.astro'
+import CTASection from '../components/sections/CTASection.vue'
+
+import '../styles/global.css'
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content="Lumière Naturelle — Bare Glow collection. 100% plant-derived, 30 inclusive shades." />
+    <title>Lumière Naturelle</title>
+  </head>
+
+  <body>
+    <AnnouncementBar client:load />
+    <Navbar />
+
+    <main>
+      <Hero />
+      <Features />
+      <ProductShowcase />
+      <Ingredients />
+      <Journal />
+      <CTASection client:load />
+    </main>
+
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lumiere-dev",
+      "runtimeExecutable": "npm",
+      "cwd": "/Users/paula/Desktop/landing-pages/lumiere-naturelle",
+      "runtimeArgs": ["run", "dev"],
+      "port": 4321
+    }
+  ]
+}

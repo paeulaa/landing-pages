@@ -1,0 +1,112 @@
+---
+const tags = ["Plant-based", "Fragrance-free", "Dermatologist tested"];
+---
+
+<section class="ingredients">
+  <div class="ingredients-image-wrap">
+    <img
+      src="/images/ingredients-bg.jpg"
+      alt="Rosehip oil close-up"
+      class="ingredients-image"
+    />
+    <div class="ingredients-overlay"></div>
+  </div>
+
+  <div class="ingredients-content">
+    <h2 class="ingredients-title">What Goes In Matters</h2>
+    <p class="ingredients-body">
+      Our formula is built on rosehip oil, aloe vera extract, and<br />
+      hyaluronic acid. Nothing more, nothing less.
+    </p>
+    <div class="ingredients-tags">
+      {tags.map((tag) => (
+        <span class="tag">{tag}</span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.ingredients {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.ingredients-image-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.ingredients-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ingredients-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to left,
+    rgba(44, 44, 39, 0.1) 0%,
+    rgba(247, 245, 240, 0.75) 45%,
+    rgba(247, 245, 240, 0.9) 100%
+  );
+}
+
+.ingredients-content {
+  position: relative;
+  z-index: 1;
+  margin-left: auto;
+  max-width: 480px;
+  padding: var(--space-10) var(--space-9);
+}
+
+.ingredients-title {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+
+.ingredients-body {
+  font-size: 15px;
+  color: var(--color-secondary);
+  line-height: var(--line-height-body);
+  margin-bottom: var(--space-6);
+}
+
+.ingredients-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tag {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--rounded-pill);
+  font-size: 12px;
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .ingredients-content {
+    margin: 0;
+    padding: var(--space-8) var(--space-5);
+    max-width: 100%;
+  }
+
+  .ingredients-overlay {
+    background: rgba(247, 245, 240, 0.7);
+  }
+}
+</style>
